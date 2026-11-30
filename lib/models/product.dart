@@ -29,8 +29,12 @@ class Product {
     required this.dimensions,
     required this.reviews,
     this.brand,
+    this.description = '',
+    this.images = const [],
   });
 
+  final String description;
+  final List<String> images;
   final int id;
   final String title;
   final double price;
@@ -42,6 +46,8 @@ class Product {
   final List<Review> reviews;
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
+    description: json['description'] as String? ?? '',
+    images: (json['images'] as List? ?? []).cast<String>(),
     id: json['id'] as int,
     title: json['title'] as String,
     price: (json['price'] as num).toDouble(),

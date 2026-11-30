@@ -19,6 +19,8 @@ class ProductApi {
   ProductApi({http.Client? client}) : _client = client ?? http.Client();
 
   final http.Client _client;
+  void close() => _client.close();
+
   static const _host = 'dummyjson.com';
 
   Future<ProductPage> getProducts({int limit = 20, int skip = 0}) async {
